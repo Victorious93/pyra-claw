@@ -22,7 +22,7 @@ s+=box(60,370,400,300,"Android Phone",["Pyra Claw APK","(Kotlin / Jetpack Compos
 s+=box(700,370,460,300,"Raspberry Pi 5 Hub",["pyra-hub service (HTTP API)","MQTT broker (e.g. Mosquitto)","approval gate + pulse cap","status OLED · event log","hex claw enclosure"])
 s+=box(1400,180,460,250,"ESP32 · esp32-wake",["mounted inside PC case","sends WOL magic packet","GPIO → PC817 opto → PWR_SW","~300 ms pulse, approval-gated"])
 s+=box(720,150,420,150,"ESP32 · esp32-aux (optional)",["sensors / LEDs · MQTT client"],accent="#8A847E")
-s+=box(1400,700,460,210,"Don's PC",["NIC: Wake-on-LAN enabled","Front-panel header PWR_SW","(parallel with case button)"],accent="#7FB8FF")
+s+=box(1400,700,460,210,"PC",["NIC: Wake-on-LAN enabled","Front-panel header PWR_SW","(parallel with case button)"],accent="#7FB8FF")
 # links
 s+=ln(462,480,698,480); s+=label(580,465,"USB-C OTG")
 s+=ln(462,570,698,570,dash="12 10"); s+=label(580,555,"Wi-Fi (HTTP)")

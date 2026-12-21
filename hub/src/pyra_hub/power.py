@@ -179,7 +179,7 @@ class Esp32RelayBackend(Backend):
     """MQTT relay to an ESP32 driving a relay/high-side MOSFET per USB 5V line (fw >= 0.4).
 
     ``on`` is sent unsigned. ``off`` is HMAC-signed with ``hub_token`` (same scheme as
-    power_pulse) because only the hub may cut a line. Whether an off needs Don's approval
+    power_pulse) because only the hub may cut a line. Whether an off needs Victorious's approval
     is decided by the hub before we get here: ``device.power_off`` is in
     APPROVAL_REQUIRED, ``charge.off`` is not. The wire command is the same either way.
     """

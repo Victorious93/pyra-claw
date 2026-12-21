@@ -5,7 +5,7 @@
 > ⚠️ **CONCEPT / UNTESTED.** v0.1 is a scaffold. Nothing in it has been tested on real hardware yet. Check every wiring step with a multimeter before you connect it to a PC.
 
 ## 1. Overview
-Pyra Claw is a command hub built on a Raspberry Pi 5. You control it from an Android phone over USB-C OTG tethering or Wi-Fi. The hub relays commands over MQTT to ESP32 nodes. The first node, **esp32-wake**, can turn on Don's PC in two ways:
+Pyra Claw is a command hub built on a Raspberry Pi 5. You control it from an Android phone over USB-C OTG tethering or Wi-Fi. The hub relays commands over MQTT to ESP32 nodes. The first node, **esp32-wake**, can turn on Victorious's PC in two ways:
 - **Wake-on-LAN** (sent by both the hub and the node), and
 - an opto-isolated **PC817** pulse across the motherboard **PWR_SW** header (~300 ms, hard-capped in firmware, approval-gated).
 
@@ -20,7 +20,7 @@ flowchart LR
   end
   MQ <-- "pyra/node/<id>/cmd|status|heartbeat" --> ESP["ESP32 esp32-wake"]
   Hub -- "WOL magic packet" --> PC
-  ESP -- "WOL broadcast" --> PC["Don's PC"]
+  ESP -- "WOL broadcast" --> PC["Victorious's PC"]
   ESP -- "GPIO26 → PC817 → PWR_SW" --> PC
 ```
 ![Architecture](../assets/visuals/05a_architecture.png)

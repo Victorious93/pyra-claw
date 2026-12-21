@@ -53,13 +53,13 @@ dash='''<div class="card"><div class="row"><div><div class="lbl">Hub · pyra-hub
 <div class="card"><div class="row" style="margin-bottom:8px"><div class="lbl">Nodes</div><div class="dim" style="font-size:24px">3 registered</div></div>
 <div class="node"><div><span class="dot" style="background:#5BD68A"></span>esp32-wake<small>WOL + PC817 pulse · inside PC</small></div><span class="ok" style="font-size:26px">online</span></div>
 <div class="node"><div><span class="dot" style="background:#5BD68A"></span>esp32-aux<small>desk sensor node</small></div><span class="ok" style="font-size:26px">online</span></div>
-<div class="node"><div><span class="dot" style="background:#FFB347"></span>don-phone<small>droidcommand-AI node (this device)</small></div><span class="warn" style="font-size:26px">active</span></div></div>
-<div class="card"><div class="row"><div><div class="lbl">Target PC · DON-PC</div><div class="big dim">Asleep / off</div></div><div class="mono dim" style="font-size:24px">MAC AA:BB:CC:DD:EE:FF</div></div></div>
+<div class="node"><div><span class="dot" style="background:#FFB347"></span>victorious-phone<small>droidcommand-AI node (this device)</small></div><span class="warn" style="font-size:26px">active</span></div></div>
+<div class="card"><div class="row"><div><div class="lbl">Target PC · VICTORIOUS-PC</div><div class="big dim">Asleep / off</div></div><div class="mono dim" style="font-size:24px">MAC AA:BB:CC:DD:EE:FF</div></div></div>
 <div class="btn wake">'''+POWER+'''<div>Wake PC<small>Send Wake-on-LAN magic packet</small></div></div>
 <div class="btn pulse">'''+LOCK+'''<div>Power Pulse<small>Locked · ~300 ms header pulse · needs approval</small></div></div>'''
 open(f"{OUT}/03a_dashboard.html","w").write(page(dash,"Dashboard"))
 dlg=dash+'''<div class="scrim"></div><div class="dialog">'''+LOCK.replace('44','72')+'''<h2>Confirm Power Pulse?</h2>
-<p>This closes the PC817 output across the <b>PWR_SW</b> header on <b>DON-PC</b> for <b>~300 ms</b> — the same as a short press of the case power button.</p>
+<p>This closes the PC817 output across the <b>PWR_SW</b> header on <b>VICTORIOUS-PC</b> for <b>~300 ms</b> — the same as a short press of the case power button.</p>
 <p style="color:#FFB347">If the PC is already on, this may trigger sleep or shutdown. Prefer <b>Wake PC</b> (WOL) first.</p>
 <div class="kv"><span>Node</span><span class="mono">esp32-wake</span></div><div class="kv"><span>Pulse</span><span class="mono">300 ms (capped)</span></div><div class="kv"><span>Approval</span><span class="mono">hold + biometric</span></div>
 <div class="hold">Hold to approve…</div><div class="cancel">Cancel</div></div>'''
@@ -71,12 +71,12 @@ nodes='''<div class="card"><div class="row"><div><div class="lbl">Node detail</d
 <div class="kv"><span>Approval gate</span><span class="ok">enabled</span></div><div class="kv"><span>Last seen</span><span class="mono">sample: 4 s ago</span></div></div></div>
 <div class="card"><div class="lbl" style="margin-bottom:10px">Other nodes</div>
 <div class="node"><div><span class="dot" style="background:#5BD68A"></span>esp32-aux<small>MQTT · pyra/node/esp32-aux/#</small></div><span class="dim" style="font-size:26px">›</span></div>
-<div class="node"><div><span class="dot" style="background:#FFB347"></span>don-phone<small>droidcommand-AI node · HTTP</small></div><span class="dim" style="font-size:26px">›</span></div>
+<div class="node"><div><span class="dot" style="background:#FFB347"></span>victorious-phone<small>droidcommand-AI node · HTTP</small></div><span class="dim" style="font-size:26px">›</span></div>
 <div class="node"><div><span class="dot" style="background:#5BD68A"></span>pyra-hub<small>Raspberry Pi 5 · broker + API</small></div><span class="dim" style="font-size:26px">›</span></div></div>
 <div class="btn pulse" style="height:120px;font-size:34px">+ Add node</div>'''
 open(f"{OUT}/03c_nodes_detail.html","w").write(page(nodes,"Nodes"))
 L=[("22:41:02","ok","HUB","pyra-hub online (USB-C OTG)"),("22:41:03","ok","MQTT","esp32-wake connected"),("22:41:03","ok","MQTT","esp32-aux connected"),
-("22:41:05","ok","NODE","don-phone registered as droidcommand-AI node"),("22:43:17","warn","CMD","wake_pc requested by don-phone"),("22:43:17","ok","WOL","magic packet sent → AA:BB:CC:DD:EE:FF (UDP 9)"),
+("22:41:05","ok","NODE","victorious-phone registered as droidcommand-AI node"),("22:43:17","warn","CMD","wake_pc requested by victorious-phone"),("22:43:17","ok","WOL","magic packet sent → AA:BB:CC:DD:EE:FF (UDP 9)"),
 ("22:44:50","warn","CMD","power_pulse requested — awaiting approval"),("22:44:58","ok","AUTH","approval granted (hold + biometric)"),("22:44:58","ok","GPIO","PC817 pulse 300 ms on esp32-wake"),
 ("22:45:30","err","NODE","esp32-aux heartbeat missed (1)"),("22:45:40","ok","NODE","esp32-aux heartbeat restored")]
 c={"ok":"#5BD68A","warn":"#FFB347","err":"#FF5A4F"}

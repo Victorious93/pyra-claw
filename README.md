@@ -84,7 +84,7 @@ The PWR_SW pulse goes through an opto-isolator, is limited to 300 ms and needs a
 
 ## Victorious fleet
 
-Pyra Claw is part of the [Victorious Framework](https://victorious-framework.pages.dev), a family of Android and PC tools by Don Victor. **Every app works standalone; fleet integrations are optional** and never required.
+Pyra Claw is part of the [Victorious Framework](https://victorious-framework.pages.dev), a family of Android and PC tools by Victorious. **Every app works standalone; fleet integrations are optional** and never required.
 
 Related: [droidcommand-AI](https://github.com/Victorious93/droidcommand-AI) (fleet controller), [victorious-fleet](https://github.com/Victorious93/victorious-fleet) (index of all fleet apps), [fleet-manifest](https://github.com/Victorious93/fleet-manifest) (fleet status feed). The full roster lives in [victorious-fleet](https://github.com/Victorious93/victorious-fleet), and live status is in [fleet-manifest](https://github.com/Victorious93/fleet-manifest).
 
@@ -94,4 +94,4 @@ Issues and pull requests are welcome. Keep changes focused, match the existing c
 
 ## License
 
-MIT License, Copyright (c) 2026 Don Victor. See [LICENSE](LICENSE).
+MIT License, Copyright (c) 2026 Victorious. See [LICENSE](LICENSE).

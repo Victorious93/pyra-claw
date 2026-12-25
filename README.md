@@ -30,7 +30,7 @@ A Raspberry Pi 5 + ESP32 command hub for the Victorious fleet. You control it fr
 |---|---|
 | **Hub** (`hub/`, Python / FastAPI, Pi OS Bookworm) | HTTP API with auth, command queue, device registry, signed messages, MQTT bridge, Wake-on-LAN, power control, and a timer scheduler (device charge/power backends) |
 | **Firmware** (`firmware/esp32-wake/`, PlatformIO) | Wake node with an HMAC-gated PWR_SW pulse, NTP (hub chrony first, then `pool.ntp.org`), and `usb_power` channels (protocol v0.4, safe-pin allowlist) |
-| **Android app** (`android/`, Kotlin + Compose, v0.5.0) | Pairing, live dashboard, approval countdown, devices, timers editor and tab, activity log, help, and **Direct ESP32 mode** (Wake PC falls back to the node's `POST /wake` when the hub is unreachable) |
+| **Android app** (`android/`, Kotlin + Compose, v0.5.0) | Pairing, live dashboard, approval countdown, devices, timers editor and tab, activity log, help, a **home-screen widget dashboard** (hub, nodes online, running or next timer), and **Direct ESP32 mode** (Wake PC falls back to the node's `POST /wake` when the hub is unreachable) |
 | **Hardware** (`hardware/case/`) | Parametric OpenSCAD enclosure for the Pi 5, ESP32, PC817 opto-isolator and Coral, plus a Nexus phone rack variant |
 | **Installer** | `hub/install.sh` (including a chrony NTP server for LAN/USB subnets; skip with `--no-ntp`) and `tools/provision.py` |
 

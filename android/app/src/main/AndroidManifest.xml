@@ -41,6 +41,18 @@
             android:name=".service.HubConnectionService"
             android:exported="false"
             android:foregroundServiceType="connectedDevice|dataSync" />
+        <!-- Home-screen dashboard. Exported only because Android's widget host must reach it. -->
+        <receiver
+            android:name=".widget.HubWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_hub_info" />
+        </receiver>
         <receiver
             android:name=".fleet.ExternalNodeReceiver"
             android:exported="true"

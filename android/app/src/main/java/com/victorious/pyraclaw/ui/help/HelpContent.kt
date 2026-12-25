@@ -49,6 +49,15 @@ object HelpContent {
             ),
         ),
         HelpSection(
+            "widget", "Home-screen widget", "Hub, nodes and your next timer at a glance",
+            listOf(
+                "Add it: long-press your home screen, open Widgets and pick Pyra Claw. It fits 4 × 2 and can be resized.",
+                "It shows whether the hub answers, how many ESP32 nodes are online, the running timer or the next one with how long until it runs, and when it last checked. The dot is cyan when all is well, amber when some nodes or MQTT are down, magenta when the hub or every node is down, and grey before you pair.",
+                "It checks the hub when you add it, every 30 minutes (the shortest Android allows), when you pair or forget the hub, and when you tap its refresh button. Tap anywhere else on it to open the app.",
+                "It only shows status. Wake PC, the power button and timers stay in the app, so a power command still needs its approval.",
+            ),
+        ),
+        HelpSection(
             "approvals", "Approvals (power button, power off)", "Hold, approve, send within 30 s",
             listOf(
                 "Some commands can hurt a running machine: pressing the PC power button (pc.power_pulse) and powering a device off (device.power_off). They always need a fresh approval.",

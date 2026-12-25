@@ -28,6 +28,9 @@ object Fmt {
     fun clock(tsSeconds: Double?): String =
         if (tsSeconds == null) "—" else SimpleDateFormat("EEE d MMM, HH:mm", Locale.US).format(Date((tsSeconds * 1000).toLong()))
 
+    /** "14:05", for the home-screen widget's last update. */
+    fun clockShort(ms: Long): String = SimpleDateFormat("HH:mm", Locale.US).format(Date(ms))
+
     fun time(tsSeconds: Double): String = SimpleDateFormat("HH:mm:ss", Locale.US).format(Date((tsSeconds * 1000).toLong()))
 
     fun day(tsSeconds: Double): String = SimpleDateFormat("EEE d MMM", Locale.US).format(Date((tsSeconds * 1000).toLong()))

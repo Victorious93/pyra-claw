@@ -118,6 +118,14 @@ A fallback for **Wake PC only**, for when the Pi hub is off or unreachable.
 - Plain HTTP on the LAN: the wake_token is visible to anyone sniffing that network. Use a trusted network. [Certain]
 - Devices, timers and the Activity log need the hub; they show the usual "Can't reach the hub" error in direct mode.
 
+### 6.2 Home-screen widget ⚠️ NOT YET TESTED ON A REAL PHONE + HUB
+A dashboard you can put on the home screen: long-press the home screen > Widgets > **Pyra Claw** (4 × 2, resizable).
+- **Shows:** a status dot and headline (**Hub online**, **Hub online, MQTT down**, **Can't reach the hub** or **No hub paired**), how many ESP32 nodes are online, the running timer (or how many are running) or else the next enabled timer with how long until it runs, and the time of the last read.
+- **Dot colour:** cyan when everything is up, amber when some nodes or MQTT are down, magenta when the hub or every node is down, grey when no hub is paired.
+- **Refresh:** when you add it, every 30 minutes (Android's shortest widget period), when you pair, re-pair or forget the hub, and when you tap the refresh button. Each read is one `GET /api/status` plus `GET /api/timers` with your saved token, and gives up after 8 s.
+- **Tap anywhere else** to open the app. The widget only shows status: Wake PC, Power and timers stay in the app, so a power command still goes through the approval sheet.
+- It uses the app's existing network access; no new permission.
+
 ## 7. Commands
 | Command | Approval | What it does |
 |---|---|---|

@@ -1,0 +1,56 @@
+name: Hardware images
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['images/**', 'firmware/esp32-wake/**', 'hub/**', 'tools/provision.py', '.github/workflows/hardware.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [esp32, pi5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        if: matrix.target == 'esp32'
+        with:
+          python-version: '3.11'
+      - if: matrix.target == 'esp32'
+        run: python -m pip install platformio esptool==4.8.1
+      - run: bash images/${{ matrix.target }}.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pyraclaw-${{ matrix.target }}
+          path: dist/*
+          compression-level: 0
+          if-no-files-found: error
+  release:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pyraclaw-*
+          merge-multiple: true
+          path: dist
+      - working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum pyraclaw-esp32dev.bin pyraclaw-pi5.img.xz > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          gh release create "hardware-$GITHUB_SHA" --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --prerelease --title "Pyra Claw hardware preview ${GITHUB_SHA:0:8}" \
+            --notes "Victorious. Untested on hardware. Classic ESP32 4 MB and Pi 5 only. Setup: https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/images/README.md" \
+            pyraclaw-esp32dev.bin pyraclaw-pi5.img.xz SHA256SUMS

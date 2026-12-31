@@ -60,7 +60,7 @@ Renders of the Compose screens with sample data (via Robolectric, not run agains
 
 ## Install
 
-A debug APK for the Android app is on the [Releases page](https://github.com/Victorious93/pyra-claw/releases) (latest: `v0.1.0-debug`, older than the 0.5.0 source). CI also builds debug APKs. The hub and firmware are installed from source (below). minSdk 26.
+A debug APK for the Android app is on the [Releases page](https://github.com/Victorious93/pyra-claw/releases) (latest: `v0.1.0-debug`, older than the 0.5.0 source). CI also builds debug APKs. [Hardware images](images/README.md) covers the Pi 5 setup image and classic ESP32 merged firmware, verification and provisioning. Source installs remain available below. minSdk 26.
 
 ## Quick start
 

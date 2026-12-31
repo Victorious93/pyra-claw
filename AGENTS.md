@@ -46,6 +46,8 @@ Handoff: when a ChatGPT draft needs hardening, tests, or review, add it as a Cla
 
 ## Roadmap / Status
 
+- Hardware previews: check Pi 5 first boot and ESP32 serial provisioning on the bench before marking either verified.
+
 ### Open tasks (from the previous AGENTS.md)
 
 Concrete work an agent can pick up. Re-check the default branch, open pull requests, and these sources before starting, because another agent may already be on the item.
@@ -55,6 +57,8 @@ Concrete work an agent can pick up. Re-check the default branch, open pull reque
 Keep this section current: check off or remove items when they ship, and add new ones as they come up.
 
 ## Changelog
+
+- 2026-12-31 — Victorious: added the hardware image workflow, setup guide and Fleet Guide handoff. Physical validation pending.
 
 Running dated log. Newest at top. Add an entry every time a feature ships, new code lands, or a PR merges.
 

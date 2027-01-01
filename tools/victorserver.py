@@ -7,6 +7,8 @@ import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
 
+from victor_fleet_status import fleet_lines, read_fleet
+
 UNITS = ("pyra-hub", "mosquitto", "tailscaled", "headscale", "ssh")
 
 
@@ -56,10 +58,10 @@ def service(unit):
     return props.get("ActiveState") or "unknown"
 
 
-def snapshot():
+def snapshot(fleet_dir=None):
     mem = memory(read("/proc/meminfo"))
     disk = shutil.disk_usage("/")
-    return {
+    data = {
         "timestamp": datetime.now(UTC).isoformat(timespec="seconds"),
         "ram_available_mib": mem["MemAvailable"],
         "ram_total_mib": mem["MemTotal"],
@@ -67,6 +69,9 @@ def snapshot():
         "cpu_celsius": cpu_temperature(Path("/sys/class/thermal")),
         "services": {unit: service(unit) for unit in UNITS},
     }
+    if fleet_dir:
+        data["fleet"] = read_fleet(fleet_dir)
+    return data
 
 
 def dashboard(data):
@@ -82,12 +87,15 @@ def dashboard(data):
         "Local services",
     ]
     lines.extend(f"{name:14} {state}" for name, state in data["services"].items())
+    if "fleet" in data:
+        lines.extend(["", "VictorLinux", *fleet_lines(data["fleet"])])
     return "\n".join(lines)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true", help="emit a single JSON snapshot")
+    parser.add_argument("--fleet-dir", help="local VictorLinux directory containing admin.sock")
     args = parser.parse_args()
-    data = snapshot()
+    data = snapshot(args.fleet_dir)
     print(json.dumps(data) if args.json else dashboard(data))

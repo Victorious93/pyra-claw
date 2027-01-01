@@ -66,6 +66,24 @@ The snapshot shows available RAM, root filesystem space, CPU temperature when su
 
 Run tests with `python3 -m unittest discover -s tools -p 'test_victorserver*.py'`. Physical Pi testing is pending.
 
+### Optional VictorLinux device status
+
+Use this only on the host already running the [VictorLinux coordinator](https://github.com/Victorious93/VictorLinux/tree/main/fleet), as its owner.
+Set VICTOR_FLEET_DIR to the existing private directory containing admin.sock. Leave socket permissions unchanged.
+If your coordinator is on the PC, run these commands there. Do not copy its state to a Pi.
+
+```sh
+python3 tools/victorserver.py --fleet-dir "${VICTOR_FLEET_DIR:?Set the coordinator directory first}"
+python3 tools/victorserver.py --json --fleet-dir "${VICTOR_FLEET_DIR:?Set the coordinator directory first}"
+python3 tools/victorserver_web.py --fleet-dir "${VICTOR_FLEET_DIR:?Set the coordinator directory first}"
+```
+
+Omitting the flag skips the coordinator entirely. The viewer makes only GET /status over the local Unix socket.
+Each paired device has a temporary number, connection state, enabled and pause flags, and an active job count.
+Numbers can change between snapshots. Connected does not establish readiness. Names, identifiers, capabilities and job details stay out of the views.
+Local users of the web page can see this summary. Unavailable means the request failed or the response was invalid or exceeded 1 MiB.
+This feature does not enroll devices, move the coordinator or send commands.
+
 ### Optional phone view
 
 On the Pi, start `python3 tools/victorserver_web.py` from the checkout. Stop with Ctrl+C.

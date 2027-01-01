@@ -20,6 +20,7 @@ dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.5"]
 
 [project.scripts]
 pyra-hub = "pyra_hub.main:run"
+pyra-phone = "pyra_hub.phone_screen:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -1,0 +1,1 @@
+Victorious Fleet Guide — [Pyra Claw roadmap](../ROADMAP.md). The Phone Rack, automatic charge windows and console handoff are planned. Verify port mapping and permissions before enabling any power action.

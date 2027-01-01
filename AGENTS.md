@@ -46,7 +46,7 @@ Handoff: when a ChatGPT draft needs hardening, tests, or review, add it as a Cla
 
 ## Roadmap / Status
 
-- VictorServer: verify the CLI and optional web viewer over SSH on a Pi 5 with and without Pyra Claw. Next evaluate read-only VictorLinux coordinator integration.
+- VictorServer: verify the CLI and optional web viewer over SSH on a Pi 5 with and without Pyra Claw. Test --fleet-dir with an actual VictorLinux coordinator and paired worker.
 
 - Follow [Phone Rack and hardware acceptance](ROADMAP.md) after initial Pi and ESP32 bench checks.
 
@@ -61,6 +61,8 @@ Concrete work an agent can pick up. Re-check the default branch, open pull reque
 Keep this section current: check off or remove items when they ship, and add new ones as they come up.
 
 ## Changelog
+
+- 2026-12-31 — Victorious merged the host dashboard in #26 and added optional local VictorLinux device summaries. Real worker validation pending.
 
 - 2026-12-31 — Victorious added VictorServer terminal, JSON and loopback web views. Six Linux software tests passed. Pi validation pending.
 

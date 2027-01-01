@@ -4,6 +4,9 @@ The [hardware preview](images/README.md) contains a Pi 5 setup image and classic
 
 ## Computers
 
+- [x] Add optional local VictorLinux device summaries to VictorServer CLI, JSON and web views.
+- [ ] Check the summary against a live coordinator as a worker disconnects, pauses and reconnects. Verify revocation removes the row after refresh.
+
 - [ ] Pair the Pi 5 with the optional [VictorLinux coordinator](https://github.com/Victorious93/VictorLinux/blob/main/docs/raspberry-pi.md). Accept a bounded wake request with an expiry and unique ID. Return actual readiness separately from command delivery. Never replay a pulse on timeout.
 - [ ] Prefer Wake-on-LAN. Require separate approval for the isolated power switch. Link to the paired [VictorKVM console](https://github.com/Victorious93/VictorKVM/blob/main/ROADMAP.md) or RustDeskV desktop with distinct permissions. Leave AI scheduling to VictorLinux.
 

@@ -1,11 +1,13 @@
 """Optional loopback-only viewer for VictorServer. By Victorious."""
 
+import argparse
 from html import escape
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from string import Template
 from time import monotonic
 
+from victor_fleet_status import fleet_lines
 from victorserver import snapshot
 
 PAGE = Template(Path(__file__).with_name("victorserver.html").read_text(encoding="utf-8"))
@@ -20,7 +22,16 @@ def render(data):
     for name, state in data["services"].items():
         style = {"active": "ok", "failed": "error"}.get(state, "")
         rows.append(f'<dt>{escape(name)}</dt><dd class="{style}">{escape(state)}</dd>')
+    fleet = ""
+    if "fleet" in data:
+        items = "".join(f"<li>{escape(line)}</li>" for line in fleet_lines(data["fleet"]))
+        fleet = (
+            f"<h2>VictorLinux</h2><ul>{items}</ul>"
+            "<p>Numbers reflect the current list only. A connection does not confirm "
+            "that a device can run a job.</p>"
+        )
     return PAGE.substitute(
+        fleet=fleet,
         timestamp=escape(data["timestamp"]),
         ram=metric("ram_available_mib", "MiB"),
         total=metric("ram_total_mib", "MiB"),
@@ -61,20 +72,23 @@ class Viewer(BaseHTTPRequestHandler):
 
 
 class Dashboard(HTTPServer):
-    def __init__(self, port=8787):
+    def __init__(self, port=8787, fleet_dir=None):
         super().__init__(("127.0.0.1", port), Viewer)
+        self.fleet_dir = fleet_dir
         self.cached = None
         self.expires = 0
 
     def page(self):
         if self.cached is None or monotonic() >= self.expires:
-            self.cached = render(snapshot())
+            self.cached = render(snapshot(self.fleet_dir))
             self.expires = monotonic() + 5
         return self.cached
 
 
 if __name__ == "__main__":
-    with Dashboard() as server:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--fleet-dir", help="local VictorLinux directory containing admin.sock")
+    with Dashboard(fleet_dir=parser.parse_args().fleet_dir) as server:
         print(f"VictorServer at http://127.0.0.1:{server.server_port}/", flush=True)
         try:
             server.serve_forever()

@@ -19,7 +19,7 @@ jobs:
       - name: Test standalone VictorServer status
         working-directory: .
         run: |
-          python3 -m unittest discover -s tools -p test_victorserver.py
+          python3 -m unittest discover -s tools -p 'test_victorserver*.py'
           python3 tools/victorserver.py --json | python3 -m json.tool
 
   firmware:

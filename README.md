@@ -58,6 +58,29 @@ Renders of the Compose screens with sample data (via Robolectric, not run agains
 </p>
 <p align="center"><img src="assets/visuals/05a_architecture.png" width="640" alt="Architecture"/></p>
 
+## VictorServer local dashboard
+
+From the checkout on Linux with Python 3.11+, run `python3 tools/victorserver.py` or add `--json`. No hub installation, root access or network listener is needed. For live updates run `watch -n 10 python3 tools/victorserver.py`.
+
+The snapshot shows available RAM, root filesystem space, CPU temperature when supported and optional systemd services. Missing means the unit name was not found. Unknown means the measurement was unavailable. Active only describes the local process state. It does not confirm pairing or connectivity.
+
+Run tests with `python3 -m unittest discover -s tools -p 'test_victorserver*.py'`. Physical Pi testing is pending.
+
+### Optional phone view
+
+On the Pi, start `python3 tools/victorserver_web.py` from the checkout. Stop with Ctrl+C.
+The read-only page binds to 127.0.0.1 on port 8787. Local users can read it without a password.
+Keep the viewer on a trusted host. No pairing, power controls or hub credentials are involved.
+
+With SSH access already set up, run this in your phone's terminal, replacing the login and host:
+
+```sh
+ssh -N -L 127.0.0.1:8787:127.0.0.1:8787 username@pi-host
+```
+
+Keep the tunnel open and visit http://127.0.0.1:8787/ on that phone. Use the numeric address and the same port.
+Tap Refresh for a new snapshot. Readings are cached for five seconds and timestamps are UTC.
+
 ## Install
 
 A debug APK for the Android app is on the [Releases page](https://github.com/Victorious93/pyra-claw/releases) (latest: `v0.1.0-debug`, older than the 0.5.0 source). CI also builds debug APKs. [Hardware images](images/README.md) covers the Pi 5 setup image and classic ESP32 merged firmware, verification and provisioning. Source installs remain available below. minSdk 26.
@@ -99,6 +122,7 @@ MIT License, Copyright (c) 2026 Victorious. See [LICENSE](LICENSE).
 ## Security checks
 
 `.github/workflows/security-scan.yml` scans for committed secrets (gitleaks, full git history) and known-vulnerable dependencies (osv-scanner, plus direct Gradle dependencies) on every pull request, on pushes to `main` and weekly. It is report-only: findings show as warnings and in the run summary, with secret values redacted, and never block a merge.
+
 
 ## Integration plans
 

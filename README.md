@@ -58,6 +58,14 @@ Renders of the Compose screens with sample data (via Robolectric, not run agains
 </p>
 <p align="center"><img src="assets/visuals/05a_architecture.png" width="640" alt="Architecture"/></p>
 
+## VictorServer local dashboard
+
+From the checkout on Linux with Python 3.11+, run `python3 tools/victorserver.py` or add `--json`. No hub installation, root access or network listener is needed. For live updates run `watch -n 10 python3 tools/victorserver.py`.
+
+The snapshot shows available RAM, root filesystem space, CPU temperature when supported and optional systemd services. Missing means the unit name was not found. Unknown means the measurement was unavailable. Active only describes the local process state. It does not confirm pairing or connectivity.
+
+Run tests with `python3 -m unittest discover -s tools -p test_victorserver.py`. Physical Pi testing is pending.
+
 ## Install
 
 A debug APK for the Android app is on the [Releases page](https://github.com/Victorious93/pyra-claw/releases) (latest: `v0.1.0-debug`, older than the 0.5.0 source). CI also builds debug APKs. [Hardware images](images/README.md) covers the Pi 5 setup image and classic ESP32 merged firmware, verification and provisioning. Source installs remain available below. minSdk 26.

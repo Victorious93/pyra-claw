@@ -99,6 +99,22 @@ ssh -N -L 127.0.0.1:8787:127.0.0.1:8787 username@pi-host
 Keep the tunnel open and visit http://127.0.0.1:8787/ on that phone. Use the numeric address and the same port.
 Tap Refresh for a new snapshot. Readings are cached for five seconds and timestamps are UTC.
 
+## Phone screen over USB (Dock mode) ⚠️ UNTESTED ON HARDWARE
+
+`pyra-phone` lets the Pi read and tap a docked phone that runs DroidCommand AI (Android 9+) with **Dock mode** on.
+The phone can keep its panel dark and stay awake.
+
+1. On the phone, turn on Dock mode and copy the dock key.
+2. On the Pi, save it to a file with `chmod 600`, and allow the Pi in the phone's USB debugging prompt.
+3. Run `pyra-phone phone1 --serial SERIAL --key-file ~/phone1.dock-key read`, or add
+   `screen = { serial = "...", key_file = "..." }` to `[devices.phone1]` and run `pyra-phone phone1 read`.
+4. For an agent on the Pi, register `pyra-phone phone1 mcp` as a stdio MCP server.
+
+Passwords, sign-in codes, payments and buttons such as Send or Publish come back as the owner's step. The phone
+enforces this. `pyra-phone` is installed with the hub package (`/opt/pyra-claw/venv/bin/pyra-phone` after
+`install.sh`) and opens nothing on the network; the hub's web API does not expose it. Fleet Guide: phone steps are in
+droidcommand-AI `docs/DOCK_MODE.md`.
+
 ## Install
 
 A debug APK for the Android app is on the [Releases page](https://github.com/Victorious93/pyra-claw/releases) (latest: `v0.1.0-debug`, older than the 0.5.0 source). CI also builds debug APKs. [Hardware images](images/README.md) covers the Pi 5 setup image and classic ESP32 merged firmware, verification and provisioning. Source installs remain available below. minSdk 26.

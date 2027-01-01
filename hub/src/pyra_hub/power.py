@@ -230,13 +230,15 @@ class Esp32RelayBackend(Backend):
 @dataclass
 class DeviceConfig:
     """One downstream device. Each of charge / power_on / power_off is a backend spec
-    (``{"backend": "uhubctl", ...}``). power_on and power_off fall back to ``charge``."""
+    (``{"backend": "uhubctl", ...}``). power_on and power_off fall back to ``charge``.
+    ``screen`` (``serial``, ``key_file``) lets ``pyra-phone`` reach the phone's dock mode."""
 
     id: str
     label: str = ""
     charge: dict[str, Any] = field(default_factory=dict)
     power_on: dict[str, Any] = field(default_factory=dict)
     power_off: dict[str, Any] = field(default_factory=dict)
+    screen: dict[str, Any] = field(default_factory=dict)
 
 
 def build_backend(

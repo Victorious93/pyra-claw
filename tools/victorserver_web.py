@@ -7,10 +7,47 @@ from pathlib import Path
 from string import Template
 from time import monotonic
 
-from victor_fleet_status import fleet_lines
+from victor_fleet_status import worker_flags
 from victorserver import snapshot
 
 PAGE = Template(Path(__file__).with_name("victorserver.html").read_text(encoding="utf-8"))
+
+
+def render_fleet(data):
+    if data["status"] != "available":
+        return '<h2>VictorLinux</h2><p class="warning">Coordinator unavailable</p>'
+    jobs = data.get("jobs", {})
+    queue = "".join(
+        f'<div><b>{value}</b>{escape(key.replace("_", " ").capitalize())}</div>'
+        for key, value in jobs.items()
+    )
+    content = [f'<h2>Job queue</h2><div class="queue">{queue}</div>'] if queue else []
+    workers = data["paired"]
+    online = sum(w["connected"] for w in workers)
+    content.append(f'<h2>Paired devices <small>{online} of {len(workers)} connected</small></h2>')
+    cards = []
+    for index, worker in enumerate(workers, 1):
+        status = "Connected" if worker["connected"] else "Disconnected"
+        kind = escape(worker.get("kind", "Device"))
+        style = "ok" if worker["connected"] else "muted"
+        flags = worker_flags(worker)
+        if kind == "Phone" and "battery_percent" not in worker:
+            flags.append("battery unavailable")
+        if kind == "Phone" and "thermal" not in worker:
+            flags.append("thermal status unavailable")
+        if worker.get("thermal") in ("severe", "critical", "emergency", "shutdown"):
+            style = "warning"
+        cards.append(
+            f'<li><div><b>{kind} {index:02d}</b><span class="{style}">{status}</span></div>'
+            f'<p>{escape(" · ".join(flags))}</p></li>'
+        )
+    if cards:
+        content.append('<ul>' + "".join(cards) + '</ul>')
+        content.append("<p>Numbers follow the current list, not the dock slots. "
+                       "Readings are last reported. A connection alone does not confirm readiness.</p>")
+    else:
+        content.append("<p>No paired devices</p>")
+    return "".join(content)
 
 
 def render(data):
@@ -22,14 +59,7 @@ def render(data):
     for name, state in data["services"].items():
         style = {"active": "ok", "failed": "error"}.get(state, "")
         rows.append(f'<dt>{escape(name)}</dt><dd class="{style}">{escape(state)}</dd>')
-    fleet = ""
-    if "fleet" in data:
-        items = "".join(f"<li>{escape(line)}</li>" for line in fleet_lines(data["fleet"]))
-        fleet = (
-            f"<h2>VictorLinux</h2><ul>{items}</ul>"
-            "<p>Numbers reflect the current list only. A connection does not confirm "
-            "that a device can run a job.</p>"
-        )
+    fleet = render_fleet(data["fleet"]) if "fleet" in data else ""
     return PAGE.substitute(
         fleet=fleet,
         timestamp=escape(data["timestamp"]),

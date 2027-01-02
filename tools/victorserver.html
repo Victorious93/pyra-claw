@@ -3,38 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VictorServer · Host status</title>
+<title>VictorHub · VictorServer</title>
 <style>
 *{box-sizing:border-box}
-body{background:#0B0F1A;color:#e3edf6;font:16px/1.5 system-ui,sans-serif;margin:0}
-main{max-width:740px;margin:auto;padding:clamp(16px,5vw,36px)}
-header,section,dl{display:grid;gap:12px}
-header{grid-template-columns:1fr auto;align-items:center}
-h1,h2,p,dd{margin:0}
-h1{font-size:clamp(22px,5vw,32px);letter-spacing:-1px}
+body{background:#0B0F1A;color:#e3edf6;font:16px/1.5 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:980px;margin:auto;padding:clamp(16px,4vw,36px)}
+header,li div,h2{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1,h2,p,dd,dl,ul{margin:0}
+h1{font-size:clamp(26px,5vw,36px);letter-spacing:-1.5px}
 h1 span,.ok,a{color:#00E5FF}
-a{padding:10px 14px;border:1px solid #286273;border-radius:24px;text-decoration:none}
+a{padding:9px 16px;border:1px solid #286273;border-radius:24px;text-decoration:none}
+a:hover{background:#142a3b}
 a:focus-visible{outline:3px solid #FF2BD6}
-p,small,dd{color:#a7b8cd;font-size:14px;font-weight:400}
+p,small,dd,.muted{color:#a7b8cd;font-size:14px;font-weight:400}
 time{overflow-wrap:anywhere}
-section{grid-template-columns:repeat(2,minmax(0,1fr));margin:24px 0}
-article,dl,ul{background:#131c2b;border:1px solid #28354a;border-radius:16px;padding:16px}
-article{overflow-wrap:anywhere}
-strong{display:block;font-size:clamp(18px,4vw,26px);font-variant-numeric:tabular-nums}
-h2{font-size:19px;margin-top:22px}
-dl{grid-template-columns:1fr auto;align-items:center;padding:20px;gap:16px}
-ul{list-style:none;padding:16px}
-li+li{border-top:1px solid #28354a;margin-top:12px;padding-top:12px}
+section,ul,.queue,dl{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0}
+article,dl,li,.queue{background:#131c2b;border:1px solid #28354a;border-radius:16px;padding:16px}
+article,li{overflow-wrap:anywhere}
+strong{display:block;font-size:clamp(19px,3vw,26px)}
+h2{font-size:19px;margin-top:24px}
+dl{grid-template-columns:1fr auto;align-items:center;padding:20px;gap:12px}
+ul{list-style:none;padding:0}
+li span{font-size:13px}
+li p{margin-top:7px}
 dt{font-family:monospace;font-size:15px}
 dd{text-align:right}
-.error{color:#FF2BD6}
+.error,.warning{color:#FF2BD6}
+.queue{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));color:#a7b8cd;font-size:13px}
+.queue b{display:block;font-size:21px;color:#e3edf6}
+@media(min-width:760px){section{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:650px){ul{grid-template-columns:1fr}}
 @media(max-width:350px){section{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <main>
-<header><h1>Victor<span>Server</span></h1><a href="/">Refresh</a></header>
-<p>Host snapshot · <time datetime="$timestamp">$timestamp</time></p>
+<header><h1>Victor<span>Hub</span></h1><a href="/">Refresh</a></header>
+<p>VictorServer · Read only · <time datetime="$timestamp">$timestamp</time></p>
+<h2>Host resources</h2>
 <section aria-label="Resources">
 <article><p>Available RAM</p><strong>$ram</strong></article>
 <article><p>Total RAM</p><strong>$total</strong></article>
@@ -44,8 +50,8 @@ dd{text-align:right}
 $fleet
 <h2>Local services</h2>
 <dl>$services</dl>
-<p>Active means the service is running. Device connections are untested.
-Missing means the unit was not found. Unknown means its status could not be read.</p>
+<p>Active means the service is running. Missing means the unit was not found.
+Unknown means its status could not be read.</p>
 </main>
 </body>
 </html>

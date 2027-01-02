@@ -1,10 +1,14 @@
 <div align="center">
 
-<img src="assets/logo.png" width="200" alt="Pyra Claw logo"/>
+<img src="assets/logo.png" width="200" alt="VictorHub logo"/>
 
-# Pyra Claw
+# VictorHub
 
 **Raspberry Pi 5 + ESP32 command hub for the Victorious fleet.**
+
+Formerly Pyra Claw. The app, widget and dashboard now use VictorHub. The repository,
+Android application ID, pairing, service names, hardware filenames and node IDs stay
+compatible. Earlier screenshots and discovery results may show the former name.
 
 <p>
   <a href="https://github.com/Victorious93/pyra-claw/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Victorious93/pyra-claw/ci.yml?branch=main&style=flat-square&labelColor=0B0F1A&logo=githubactions&logoColor=00E5FF&label=CI" alt="CI"/></a>
@@ -39,10 +43,10 @@ Direct mode never holds the hub token: the Power button stays hub-only, and hub 
 ## Visuals
 
 <p align="center">
-  <img src="assets/visuals/02_hero_desk_setup_16x9_alt-zimage.png" width="640" alt="Pyra Claw desk setup"/>
+  <img src="assets/visuals/02_hero_desk_setup_16x9_alt-zimage.png" width="640" alt="VictorHub desk setup"/>
 </p>
 
-Renders of the Compose screens with sample data (via Robolectric, not run against real hardware):
+Earlier renders of the Compose screens with sample data (via Robolectric, not run against real hardware):
 
 <p align="center">
   <img src="docs/img/app/02-dashboard.png" width="170" alt="Dashboard"/>
@@ -59,6 +63,11 @@ Renders of the Compose screens with sample data (via Robolectric, not run agains
 <p align="center"><img src="assets/visuals/05a_architecture.png" width="640" alt="Architecture"/></p>
 
 ## VictorHub on VictorLinux Server
+
+On Android, tap **VictorServer · View fleet** on the pairing screen or dashboard.
+Follow the SSH tunnel instructions and tap **Open dashboard**. This opens only
+the loopback viewer in your browser. It never sends a pairing token or starts
+a tunnel for you. The full hardware API remains separate.
 
 [VictorHub setup](docs/VICTORHUB.md) brings the VictorServer dashboard and a separate, owner-confirmed Wake-on-LAN command to Linux. Try `python3 tools/victorhub.py web` on loopback port 8788. The optional local Fleet view shows phone and Linux worker status, reported battery and thermal stress, and job counts. The VictorLinux coordinator alone assigns jobs. Standalone setup and the Android pairing API on 8787 stay independent.
 
@@ -145,7 +154,7 @@ The PWR_SW pulse goes through an opto-isolator, is limited to 300 ms and needs a
 
 ## Victorious fleet
 
-Pyra Claw is part of the [Victorious Framework](https://victorious-framework.pages.dev), a family of Android and PC tools by Victorious. **Every app works standalone; fleet integrations are optional** and never required.
+VictorHub is part of the [Victorious Framework](https://victorious-framework.pages.dev), a family of Android and PC tools by Victorious. **Every app works standalone; fleet integrations are optional** and never required.
 
 Related: [droidcommand-AI](https://github.com/Victorious93/droidcommand-AI) (fleet controller), [victorious-fleet](https://github.com/Victorious93/victorious-fleet) (index of all fleet apps), [fleet-manifest](https://github.com/Victorious93/fleet-manifest) (fleet status feed). The full roster lives in [victorious-fleet](https://github.com/Victorious93/victorious-fleet), and live status is in [fleet-manifest](https://github.com/Victorious93/fleet-manifest).
 

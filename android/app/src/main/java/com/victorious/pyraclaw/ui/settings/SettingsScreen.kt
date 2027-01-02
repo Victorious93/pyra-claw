@@ -58,6 +58,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.victorious.pyraclaw.BuildConfig
 import com.victorious.pyraclaw.R
@@ -209,7 +210,7 @@ fun SettingsScreen(
                 Image(painterResource(R.drawable.pyra_logo), null, Modifier.size(56.dp))
                 Spacer(Modifier.width(12.dp))
                 Column {
-                    GradientTitle("Pyra Claw")
+                    GradientTitle(stringResource(R.string.app_name))
                     Text("v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · ${if (BuildConfig.DEBUG) "debug" else "release"}", color = Neon.TextDim, style = MaterialTheme.typography.bodySmall)
                 }
             }

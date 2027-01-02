@@ -18,6 +18,7 @@ class WidgetSummaryTest {
     @Test fun notPairedSaysSo() {
         val s = WidgetSummary.from(null, null, HubError.NotConfigured, now)
         assertEquals("No hub paired", s.headline)
+        assertEquals("Open VictorHub to pair your hub", s.nodes)
         assertEquals(WidgetTone.Idle, s.tone)
     }
 

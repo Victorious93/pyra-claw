@@ -4,7 +4,7 @@ import android.content.Context
 import android.content.Intent
 
 /**
- * STUB: registers Pyra Claw as a droidcommand-AI EXTERNAL_NODE.
+ * STUB: registers VictorHub as a droidcommand-AI EXTERNAL_NODE.
  * Commands arriving from the fleet use the remote.command / macro.step envelope
  * and are forwarded verbatim to the hub's /api/command endpoint.
  */

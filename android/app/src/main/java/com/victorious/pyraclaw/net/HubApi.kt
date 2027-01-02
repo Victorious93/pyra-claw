@@ -138,7 +138,7 @@ data class WsFrame(
     fun status() = StatusDto(version, protocol, uptime_s, mqtt, nodes)
 }
 
-/** Pyra Claw hub REST surface (docs/PROTOCOL.md v0.3). Auth is added by the OkHttp client. */
+/** VictorHub REST surface (docs/PROTOCOL.md v0.3). Auth is added by the OkHttp client. */
 interface HubApi {
     @GET("health") suspend fun health(): HealthDto
     @GET("api/status") suspend fun status(): StatusDto

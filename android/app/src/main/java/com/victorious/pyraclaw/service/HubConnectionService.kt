@@ -150,7 +150,7 @@ class HubConnectionService : Service() {
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.stat_notify_sync)
             .setColor(0xFF00E5FF.toInt())
-            .setContentTitle("Pyra Claw hub link")
+            .setContentTitle("VictorHub connection")
             .setContentText(text)
             .setOngoing(true)
             .setContentIntent(open)

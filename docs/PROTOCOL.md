@@ -1,4 +1,4 @@
-# Pyra Claw Protocol (v0.4)
+# VictorHub Protocol (v0.4)
 
 > ⚠️ v0.2–v0.4 firmware changes and all device-power backends are **UNTESTED ON HARDWARE**.
 

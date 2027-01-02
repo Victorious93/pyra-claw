@@ -58,6 +58,10 @@ Renders of the Compose screens with sample data (via Robolectric, not run agains
 </p>
 <p align="center"><img src="assets/visuals/05a_architecture.png" width="640" alt="Architecture"/></p>
 
+## VictorHub on VictorLinux Server
+
+[VictorHub setup](docs/VICTORHUB.md) brings the VictorServer dashboard and a separate, owner-confirmed Wake-on-LAN command to Linux. Try `python3 tools/victorhub.py web` on loopback port 8788. The optional local Fleet view shows phone and Linux worker status, reported battery and thermal stress, and job counts. The VictorLinux coordinator alone assigns jobs. Standalone setup and the Android pairing API on 8787 stay independent.
+
 ## VictorServer local dashboard
 
 From the checkout on Linux with Python 3.11+, run `python3 tools/victorserver.py` or add `--json`. No hub installation, root access or network listener is needed. For live updates run `watch -n 10 python3 tools/victorserver.py`.
@@ -80,13 +84,13 @@ python3 tools/victorserver_web.py --fleet-dir "${VICTOR_FLEET_DIR:?Set the coord
 
 Omitting the flag skips the coordinator entirely. The viewer makes only GET /status over the local Unix socket.
 Each paired device has a temporary number, connection state, enabled and pause flags, and an active job count.
-Numbers can change between snapshots. Connected does not establish readiness. Names, identifiers, capabilities and job details stay out of the views.
+Numbers can change between snapshots. Connected does not establish readiness. Only fixed device categories and selected readings are shown. Names, identifiers, raw capabilities and job details stay out of the views.
 Local users of the web page can see this summary. Unavailable means the request failed or the response was invalid or exceeded 1 MiB.
 This feature does not enroll devices, move the coordinator or send commands.
 
 ### Optional phone view
 
-On the Pi, start `python3 tools/victorserver_web.py` from the checkout. Stop with Ctrl+C.
+On a Pi without the full hub running, start `python3 tools/victorserver_web.py` from the checkout. When using the hub API, use the [VictorHub viewer on 8788](docs/VICTORHUB.md) instead. Stop with Ctrl+C.
 The read-only page binds to 127.0.0.1 on port 8787. Local users can read it without a password.
 Keep the viewer on a trusted host. No pairing, power controls or hub credentials are involved.
 

@@ -4,6 +4,8 @@ The [hardware preview](images/README.md) contains a Pi 5 setup image and classic
 
 ## Computers
 
+- [x] Add [VictorHub](docs/VICTORHUB.md) with a read-only loopback dashboard on 8788 and separate local, confirmed PC wake. No automatic dispatch or PC readiness claim.
+
 - [x] Add optional local VictorLinux device summaries to VictorServer CLI, JSON and web views.
 - [ ] Check the summary against a live coordinator as a worker disconnects, pauses and reconnects. Verify revocation removes the row after refresh.
 
@@ -11,6 +13,8 @@ The [hardware preview](images/README.md) contains a Pi 5 setup image and classic
 - [ ] Prefer Wake-on-LAN. Require separate approval for the isolated power switch. Link to the paired [VictorKVM console](https://github.com/Victorious93/VictorKVM/blob/main/ROADMAP.md) or RustDeskV desktop with distinct permissions. Leave AI scheduling to VictorLinux.
 
 ## Phones
+
+- [x] Show temporary phone and Linux rows, reported battery, charging and thermal stress, connection and active job counts in VictorServer. Stable identity, last-seen time, numeric temperature and physical bay mapping remain open.
 
 - [ ] Add a Phone Rack view in the existing companion and VictorLinux for three to four enrolled Android phones on a powered USB hub or private Wi-Fi. Start with read-only identity, last seen, battery, temperature, workload, connection and available permissions. Show stale or unavailable readings explicitly.
 - [ ] Add opt-in live thumbnails, full screen and up to three concurrent views. Test USB-authorized scrcpy locally, RustDeskV for remote sessions and Droidcommand-AI for supervised actions. Respect Android capture prompts and secure screens. Test stock Android first and expose Shizuku or root features only with separate grants.

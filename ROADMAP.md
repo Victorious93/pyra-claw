@@ -1,4 +1,4 @@
-# Pyra Claw hardware and phone roadmap
+# VictorHub hardware and phone roadmap
 
 The [hardware preview](images/README.md) contains a Pi 5 setup image and classic ESP32 firmware. [VictorBridge](https://github.com/Victorious93/VictorBridge/blob/main/catalog/README.md#pyra-claw-hardware-downloads) pins the downloads. The following work requires implementation or physical evidence.
 

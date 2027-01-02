@@ -60,6 +60,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -77,6 +78,7 @@ import com.victorious.pyraclaw.ui.components.NeonCard
 import com.victorious.pyraclaw.ui.components.SectionHeader
 import com.victorious.pyraclaw.ui.components.StatusDot
 import com.victorious.pyraclaw.ui.components.Tag
+import com.victorious.pyraclaw.ui.components.VictorServerLink
 import com.victorious.pyraclaw.ui.theme.Mono
 import com.victorious.pyraclaw.ui.theme.Neon
 
@@ -113,6 +115,7 @@ fun DashboardScreen(
                     QuickAction("Refresh", "Reconnect live link", Icons.Filled.Sync, Neon.Green, Modifier.weight(1f), onRefresh)
                 }
             }
+            item { VictorServerLink() }
             if (ui.runningTimers.isNotEmpty()) {
                 item { SectionHeader("Running now") }
                 items(ui.runningTimers, key = { "run-" + it.id }) { RunningTimer(it) }
@@ -157,7 +160,7 @@ private fun Header(ui: DashboardUi, nowMs: Long) {
         Image(painterResource(R.drawable.pyra_logo), null, Modifier.size(44.dp))
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
-            GradientTitle("Pyra Claw")
+            GradientTitle(stringResource(R.string.app_name))
             val s = ui.status
             Text(
                 if (s == null) "Hub status unknown"

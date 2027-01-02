@@ -62,7 +62,7 @@ sealed class HubError(val title: String, val hint: String, open val detail: Stri
         "Hub error ($code)", "Check the hub log: journalctl -u pyra-hub -n 50", detail,
     )
     data class BadResponse(override val detail: String?) : HubError(
-        "Unexpected reply", "The hub answered with something this app doesn't understand. Is it a Pyra Claw hub?",
+        "Unexpected reply", "The hub answered with something this app doesn't understand. Is it a VictorHub server?",
         detail,
     )
 

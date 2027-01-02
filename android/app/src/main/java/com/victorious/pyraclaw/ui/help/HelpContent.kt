@@ -6,12 +6,13 @@ data class HelpSection(val id: String, val title: String, val summary: String, v
 object HelpContent {
     val sections = listOf(
         HelpSection(
-            "start", "Getting started", "What Pyra Claw is and the 3-minute setup",
+            "start", "Getting started", "What VictorHub is and the 3-minute setup",
             listOf(
-                "Pyra Claw turns a Raspberry Pi 5 into a command hub. This app talks to the hub; the hub drives ESP32 nodes over MQTT. The first node wakes your PC (Wake-on-LAN) and can press its power button through a PC817 optocoupler.",
-                "1. Install the hub on the Pi: sudo ./hub/install.sh (see docs/MANUAL.md). Note the auth_token it prints or find it in /etc/pyra-claw/config.toml.",
+                "VictorHub turns a Raspberry Pi 5 into a command hub. This app talks to the hub; the hub drives ESP32 nodes over MQTT. The first node wakes your PC (Wake-on-LAN) and can press its power button through a PC817 optocoupler.",
+                "For the read-only VictorLinux dashboard, choose VictorServer on the pairing screen or Dashboard. It opens port 8788 through your own SSH tunnel. You can use it without pairing.",
+                "1. For full hardware controls on Raspberry Pi OS Bookworm, install the standalone hub on the Pi: sudo ./hub/install.sh (see docs/MANUAL.md). Note the auth_token it prints or find it in /etc/pyra-claw/config.toml.",
                 "2. Connect this phone to the Pi: same Wi-Fi, or USB-C cable with USB tethering turned on.",
-                "3. Open Pyra Claw, scan or type the hub address, paste the token, press Test connection, then Save.",
+                "3. Open VictorHub, scan or type the hub address, paste the token, press Test connection, then Save.",
                 "4. On the Dashboard, press WAKE PC. That's it.",
                 "Status: the app, hub and firmware are not yet tested on real hardware. Treat every result as something to double-check the first time.",
             ),
@@ -19,6 +20,7 @@ object HelpContent {
         HelpSection(
             "pairing", "Pairing and the token", "Hub URL, scanning, token storage, errors",
             listOf(
+                "Discovery and older installs may still show Pyra Claw. Existing pairing IDs are unchanged. Port 8788 is for viewing only.",
                 "Hub URL: the Pi's address plus port 8787, for example http://192.168.1.20:8787. If you leave out the port the app adds 8787. If you leave out http:// the app adds it.",
                 "Scan: looks for the hub over mDNS (_pyra-hub._tcp, advertised by hub/install.sh v0.4+, and _http._tcp services named pyra*) and probes the usual addresses: 192.168.42.1 (USB tether), pyra.local, pyra-hub.local, raspberrypi.local. Older hubs that don't advertise are still found if they use one of those addresses.",
                 "Token: auth_token from /etc/pyra-claw/config.toml on the Pi (section [hub]). It is stored on this phone encrypted with a key held in the Android Keystore. It is never shown again after saving.",
@@ -51,7 +53,7 @@ object HelpContent {
         HelpSection(
             "widget", "Home-screen widget", "Hub, nodes and your next timer at a glance",
             listOf(
-                "Add it: long-press your home screen, open Widgets and pick Pyra Claw. It fits 4 × 2 and can be resized.",
+                "Add it: long-press your home screen, open Widgets and pick VictorHub. It fits 4 × 2 and can be resized.",
                 "It shows whether the hub answers, how many ESP32 nodes are online, the running timer or the next one with how long until it runs, and when it last checked. The dot is cyan when all is well, amber when some nodes or MQTT are down, magenta when the hub or every node is down, and grey before you pair.",
                 "It checks the hub when you add it, every 30 minutes (the shortest Android allows), when you pair or forget the hub, and when you tap its refresh button. Tap anywhere else on it to open the app.",
                 "It only shows status. Wake PC, the power button and timers stay in the app, so a power command still needs its approval.",
@@ -109,7 +111,7 @@ object HelpContent {
         HelpSection(
             "droidcommand", "droidcommand-AI", "EXTERNAL_NODE integration",
             listOf(
-                "Pyra Claw registers as EXTERNAL_NODE \"pyra-claw\" with droidcommand-AI and accepts remote.command / macro.step envelopes through a broadcast protected by a signature permission.",
+                "VictorHub registers as EXTERNAL_NODE \"pyra-claw\" with droidcommand-AI and accepts remote.command / macro.step envelopes through a broadcast protected by a signature permission.",
                 "Commands are forwarded to the hub's POST /api/command. Approval-required commands still need an approval token; the hub enforces it.",
                 "The registration contract is still a draft and the intent names may change. Turn on the background link so commands can be received while the phone sleeps.",
             ),
@@ -133,7 +135,7 @@ object HelpContent {
                 "Hub not ready (503): for the power button, node.hub_token isn't set in the hub config.",
                 "Live link keeps retrying: the REST API may still work. Pull to refresh. Check that nothing between the phone and the Pi blocks WebSockets.",
                 "Nodes offline: check the ESP32's Wi-Fi and MQTT credentials, and that Mosquitto listens on the network (install.sh v0.2+).",
-                "Can't install this APK over an older Pyra Claw: v0.4.0 is signed with a new fixed key. Uninstall the old app once.",
+                "Can't install this APK over an older Pyra Claw build? Check the signing key first. Uninstalling will erase local settings.",
             ),
         ),
         HelpSection(

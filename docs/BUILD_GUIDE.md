@@ -1,9 +1,9 @@
-# Pyra Claw: Build Guide
+# VictorHub build guide
 
-![Pyra Claw cover (illustration, not a photo)](img/illus_cover.jpg)
+![VictorHub cover (illustration, not a photo)](img/illus_cover.jpg)
 *Illustration generated for this guide. It is not a photo of real hardware.*
 
-> ⚠️ **Nothing in Pyra Claw has been tested on real hardware.** That covers the case, the wiring, the firmware, the hub on a Pi, the phones and the APK on a device. CI only compiles and unit-tests the code (hub `pytest` with mock backends, `pio run`, `./gradlew assembleDebug`). [Certain]
+> ⚠️ **Nothing in VictorHub has been tested on real hardware.** That covers the case, the wiring, the firmware, the hub on a Pi, the phones and the APK on a device. CI only compiles and unit-tests the code (hub `pytest` with mock backends, `pio run`, `./gradlew assembleDebug`). [Certain]
 >
 > Tags: **[Certain]** = read from the code/docs on `main`. **[Likely]** = well supported, not verified on our hardware. **[Guessing]** = estimate. No prices are given anywhere.
 

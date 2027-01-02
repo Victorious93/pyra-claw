@@ -1,20 +1,27 @@
-# Pyra Claw: Manual
+# VictorHub manual
 
-<p align="center"><img src="../assets/logo.png" width="160" alt="Pyra Claw"></p>
+VictorHub is the new display name for Pyra Claw. Existing IDs and discovery names
+are unchanged. For a read-only view without hardware pairing, select
+**VictorServer · View fleet** on the pairing screen or dashboard. Follow
+[the tunnel instructions](VICTORHUB.md) and select **Open dashboard**.
+Verify the tunnel started before opening it. The viewer on 8788 has no power
+controls. The standalone API on 8787 still requires its own token.
+
+<p align="center"><img src="../assets/logo.png" width="160" alt="VictorHub"></p>
 
 > ⚠️ **CONCEPT / UNTESTED.** v0.1 is a scaffold. Nothing in it has been tested on real hardware yet. Check every wiring step with a multimeter before you connect it to a PC.
 
 ## 1. Overview
-Pyra Claw is a command hub built on a Raspberry Pi 5. You control it from an Android phone over USB-C OTG tethering or Wi-Fi. The hub relays commands over MQTT to ESP32 nodes. The first node, **esp32-wake**, can turn on Victorious's PC in two ways:
+VictorHub is a command hub built on a Raspberry Pi 5. You control it from an Android phone over USB-C OTG tethering or Wi-Fi. The hub relays commands over MQTT to ESP32 nodes. The first node, **esp32-wake**, can turn on Victorious's PC in two ways:
 - **Wake-on-LAN** (sent by both the hub and the node), and
 - an opto-isolated **PC817** pulse across the motherboard **PWR_SW** header (~300 ms, hard-capped in firmware, approval-gated).
 
-The Android app (**Pyra Claw**) works on its own. It also registers as a droidcommand-AI `EXTERNAL_NODE` and accepts `remote.command` / `macro.step` envelopes.
+The Android app (**VictorHub**) works on its own. It also registers as a droidcommand-AI `EXTERNAL_NODE` and accepts `remote.command` / `macro.step` envelopes.
 
 ## 2. Architecture
 ```mermaid
 flowchart LR
-  Phone["Android: Pyra Claw app\n(droidcommand-AI EXTERNAL_NODE)"] -- "REST + WS :8787\nUSB tether / Wi-Fi" --> Hub
+  Phone["Android: VictorHub app\n(droidcommand-AI EXTERNAL_NODE)"] -- "REST + WS :8787\nUSB tether / Wi-Fi" --> Hub
   subgraph Pi5["Raspberry Pi 5"]
     Hub["pyra-hub (FastAPI)\nauth · queue · audit · approval gate"] <--> MQ[(Mosquitto)]
   end
@@ -85,7 +92,7 @@ Relay alternative: one 5 V relay module per channel (COM = +5 V, NO = VBUS), dri
 2. **PC:** Enable Wake-on-LAN in BIOS/UEFI and in the NIC driver (Windows: *Wake on Magic Packet*). Turn off Fast Startup if WOL from S5 fails.
 3. **ESP32:** Flash once with `pio run -t upload` (from `firmware/esp32-wake`). Then provision Wi-Fi, the hub IP, the PC MAC, and the MQTT login and `hub_token` from `/etc/pyra-claw/node-credentials` over USB serial, no rebuild needed: `python tools/provision.py /dev/ttyUSB0 provision ssid=... pass=... broker=192.168.4.1 pc_mac=AA:BB:CC:DD:EE:FF mqtt_user=pyra-node mqtt_pass=... hub_token=... wake_token=...`, then `... reboot`. The node gets NTP time from the Pi first (the `ntp` key, default the `broker` host), then from the internet; it refuses signed commands until its clock is set. Add `usb_pins=27,32,33` if you wired USB power channels (section 4.1). The node accepts commands for 10 s after boot, or any time while no Wi-Fi SSID is set. See [PROVISIONING.md](PROVISIONING.md) (UNTESTED ON HARDWARE). Alternatively, copy `include/config.example.h` to `config.h` for compile-time defaults; provisioned values override them.
    - **Firmware size:** 0.4.0 uses about **90.8 %** of the default 1.25 MB app partition (`pio run`, Nov 2026). If a future build no longer fits, add `board_build.partitions = min_spiffs.csv` to `platformio.ini` (1.9 MB app slots, keeps OTA, shrinks SPIFFS, which this firmware doesn't use). Changing the partition table needs one full USB flash (`pio run -t erase -t upload`) and wipes NVS, so re-provision afterwards. [Likely]
-4. **Phone:** Install the APK from the CI artifact (v0.4.0+ is signed with a fixed debug key; if an older Pyra Claw is installed, uninstall it once first). Turn on USB tethering (Pi usually reaches it via `usb0`) or join the same Wi-Fi. On first launch the app opens **Pair your hub**: press **Scan** or type the address, paste `auth_token` from `/etc/pyra-claw/config.toml`, press **Test connection**, then **Save**.
+4. **Phone:** Install the APK from the CI artifact (v0.4.0+ is signed with a fixed debug key; check signing compatibility before replacing a legacy build, since uninstalling removes local settings). Turn on USB tethering (Pi usually reaches it via `usb0`) or join the same Wi-Fi. On first launch the app opens **Pair your hub**: press **Scan** or type the address, paste `auth_token` from `/etc/pyra-claw/config.toml`, press **Test connection**, then **Save**.
 
 ## 6. Usage: the Android app (v0.5) ⚠️ NOT YET TESTED ON A REAL PHONE + HUB
 Screenshots below are real renders of the app's Compose code with sample data (Robolectric), not photos of a phone talking to a real hub.
@@ -119,7 +126,7 @@ A fallback for **Wake PC only**, for when the Pi hub is off or unreachable.
 - Devices, timers and the Activity log need the hub; they show the usual "Can't reach the hub" error in direct mode.
 
 ### 6.2 Home-screen widget ⚠️ NOT YET TESTED ON A REAL PHONE + HUB
-A dashboard you can put on the home screen: long-press the home screen > Widgets > **Pyra Claw** (4 × 2, resizable).
+A dashboard you can put on the home screen: long-press the home screen > Widgets > **VictorHub** (4 × 2, resizable).
 - **Shows:** a status dot and headline (**Hub online**, **Hub online, MQTT down**, **Can't reach the hub** or **No hub paired**), how many ESP32 nodes are online, the running timer (or how many are running) or else the next enabled timer with how long until it runs, and the time of the last read.
 - **Dot colour:** cyan when everything is up, amber when some nodes or MQTT are down, magenta when the hub or every node is down, grey when no hub is paired.
 - **Refresh:** when you add it, every 30 minutes (Android's shortest widget period), when you pair, re-pair or forget the hub, and when you tap the refresh button. Each read is one `GET /api/status` plus `GET /api/timers` with your saved token, and gives up after 8 s.

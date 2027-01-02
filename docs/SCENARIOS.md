@@ -1,4 +1,4 @@
-# Pyra Claw: Use Scenarios
+# Using VictorHub
 
 > ⚠️ **Nothing here has been tested on real hardware.** "Works in code" means the code path exists on `main` and has unit tests with mock backends, not that it has worked on a real PC, ESP32 or phone. [Certain]
 > Illustrations are generated art, **not photos**. Flow diagrams are drawn from the code.
@@ -128,7 +128,7 @@ For a scheduled shutdown with `device.power_off`, saving needs a `timer.arm` tok
 ## 10. Pairing with droidcommand-AI macros
 ![](img/s10_droid.png)
 - droidcommand-AI sends broadcast `ai.droidcommand.action.REMOTE_COMMAND` with extra `envelope`; receiver protected by signature permission `com.victorious.pyraclaw.permission.EXTERNAL_NODE` (same signing key) [Certain].
-- Only while the Pyra Claw service is running; gated commands still need `approval_token` [Certain].
+- Only while the VictorHub service is running; gated commands still need `approval_token` [Certain].
 ```json
 {"type":"macro.step","macro_id":"morning","step":0,
  "command":{"type":"remote.command","id":"m0","command":"pc.wake","target":null,"args":{},"approval_token":null,"source":"droidcommand-ai","ts":0}}

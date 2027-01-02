@@ -46,6 +46,8 @@ Handoff: when a ChatGPT draft needs hardening, tests, or review, add it as a Cla
 
 ## Roadmap / Status
 
+- VictorHub display name and VictorServer shortcut — verify an in-place update and phone browser over an owner-configured SSH tunnel. Preserve the legacy pairing identifiers.
+
 - VictorHub on VictorLinux Server — verify five paired devices on the Pi and one manual Wake-on-LAN request to a real PC. Automatic dispatch remains pending.
 
 - Phone screen over USB (`pyra-phone`, droidcommand-AI Dock mode): verify on a Pi 5 with a real phone. Not exposed in the hub web API on purpose.
@@ -65,6 +67,8 @@ Concrete work an agent can pick up. Re-check the default branch, open pull reque
 Keep this section current: check off or remove items when they ship, and add new ones as they come up.
 
 ## Changelog
+
+- 2027-01-01 — Victorious merged the dashboard and manual wake in #30. Added VictorHub display labels, widget text and a loopback-only dashboard shortcut on Android. Fleet Guide handoff in docs/FLEET_GUIDE_HARDWARE.md. Device verification pending.
 
 - 2027-01-01 — Victorious added the VictorHub CLI, VictorServer device and queue summary, and local wake-only command. Fleet Guide handoff in docs/FLEET_GUIDE_PHONE_RACK.md. Hardware checks pending.
 

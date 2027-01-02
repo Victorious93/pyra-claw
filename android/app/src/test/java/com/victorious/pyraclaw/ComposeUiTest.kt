@@ -1,6 +1,9 @@
 package com.victorious.pyraclaw
 
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.test.assertIsDisplayed
+import com.victorious.pyraclaw.ui.components.VictorServerLink
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -35,6 +38,24 @@ import org.robolectric.annotation.Config
 class ComposeUiTest {
     @get:Rule val rule = createComposeRule()
 
+    @Test fun viewerRequiresATapAndUsesOnlyLoopback() {
+        val opened = mutableListOf<String>()
+        val browser = object : UriHandler {
+            override fun openUri(uri: String) { opened.add(uri) }
+        }
+        rule.setContent {
+            PyraTheme {
+                CompositionLocalProvider(LocalUriHandler provides browser) { VictorServerLink() }
+            }
+        }
+        rule.onNodeWithTag("victorServer").performClick()
+        rule.onNodeWithText("Close").performClick()
+        assertTrue(opened.isEmpty())
+        rule.onNodeWithTag("victorServer").performClick()
+        rule.onNodeWithText("Open dashboard").performClick()
+        assertEquals(listOf("http://127.0.0.1:8788/"), opened)
+    }
+
     @Test fun wakeButtonCallsWake() {
         var wakes = 0
         rule.setContent {
@@ -47,6 +68,7 @@ class ComposeUiTest {
                 }
             }
         }
+        rule.onNodeWithText("VictorHub").assertIsDisplayed()
         rule.onNodeWithText("WAKE PC").assertIsDisplayed()
         rule.onNodeWithTag("wakeButton").performClick()
         assertEquals(1, wakes)

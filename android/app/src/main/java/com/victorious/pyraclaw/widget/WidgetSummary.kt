@@ -28,7 +28,7 @@ data class WidgetSummary(
         ): WidgetSummary {
             val updated = "Updated ${Fmt.clockShort(nowMs)}"
             if (error is HubError.NotConfigured) {
-                return WidgetSummary("No hub paired", "Open Pyra Claw to pair your hub", "", updated, WidgetTone.Idle)
+                return WidgetSummary("No hub paired", "Open VictorHub to pair your hub", "", updated, WidgetTone.Idle)
             }
             if (status == null) {
                 return WidgetSummary(

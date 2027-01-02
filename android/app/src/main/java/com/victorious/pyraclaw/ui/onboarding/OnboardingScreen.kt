@@ -60,6 +60,7 @@ import com.victorious.pyraclaw.ui.components.GradientTitle
 import com.victorious.pyraclaw.ui.components.NeonCard
 import com.victorious.pyraclaw.ui.components.SectionHeader
 import com.victorious.pyraclaw.ui.components.Tag
+import com.victorious.pyraclaw.ui.components.VictorServerLink
 import com.victorious.pyraclaw.ui.theme.Mono
 import com.victorious.pyraclaw.ui.theme.Neon
 
@@ -86,12 +87,13 @@ fun OnboardingScreen(
             Image(painterResource(R.drawable.pyra_logo), null, Modifier.size(132.dp))
             GradientTitle("Pair your hub")
             Text(
-                "Pyra Claw talks to the hub on your Raspberry Pi 5 over USB tethering or Wi-Fi.",
+                "VictorHub talks to the hub on your Raspberry Pi 5 over USB tethering or Wi-Fi.",
                 style = MaterialTheme.typography.bodyMedium, color = Neon.TextDim, textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = 6.dp, start = 12.dp, end = 12.dp),
             )
         }
 
+        VictorServerLink()
         SectionHeader("1 · Find the hub")
         NeonCard {
             Row(verticalAlignment = Alignment.CenterVertically) {

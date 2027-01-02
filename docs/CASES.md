@@ -1,4 +1,4 @@
-# Pyra Claw — Case Print Specs (concept)
+# VictorHub — Case Print Specs (concept)
 
 Starting-point settings for the three concept enclosures. **No case has been modelled or printed yet**; these are planning numbers, not test results.
 Tags: **[Likely]** = based on published board sizes or common FDM practice. **[Guessing]** = design estimate; check it against CAD and a test print.
